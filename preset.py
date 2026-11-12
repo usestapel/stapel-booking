@@ -60,4 +60,14 @@ SETTINGS_DEFAULTS: dict = {
             "listing": LISTING_SOURCE,
         },
     },
+    # stapel-reservations is a companion of this composite, not a member: a
+    # project that installs it books the catalog's listings with no glue.
+    # Reservations is bookable-generic and ships an EMPTY registry; the
+    # listing resolver is listings' own Function (stapel-listings >= 0.29),
+    # which answers unpriced listings too (a free reservation).
+    "STAPEL_RESERVATIONS": {
+        "BOOKABLE_TYPES": {
+            "listing": {"resolve": "listings.bookables"},
+        },
+    },
 }

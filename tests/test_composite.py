@@ -64,3 +64,15 @@ def test_a_published_resource_is_not_left_pending():
     approve a listing held at listings' default "pre" gate."""
     assert preset.SETTINGS_DEFAULTS["STAPEL_LISTINGS"]["AUTO_APPROVE_ON_PUBLISH"] is True
     assert "stapel_moderation" not in preset.INSTALLED_APPS
+
+
+def test_reservations_companion_books_listings_through_listings_own_function():
+    """The preset registers reservations' `listing` type against a Function
+    listings really provides — a default naming a function nobody answers
+    would turn every booking into a 503."""
+    from stapel_core.comm.registry import function_registry
+
+    entry = preset.SETTINGS_DEFAULTS["STAPEL_RESERVATIONS"]["BOOKABLE_TYPES"]["listing"]
+    assert entry == {"resolve": "listings.bookables"}
+    assert entry["resolve"] in function_registry.names()
+    assert "stapel_reservations" not in preset.INSTALLED_APPS  # a companion, not a member

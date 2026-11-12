@@ -27,7 +27,9 @@ classifiers = [
 dependencies = [
     "stapel-core>=0.10,<1.0",
     "stapel-calendar>=0.8,<1.0",
-    "stapel-listings>=0.23,<1.0",
+    # >=0.29: the preset registers the reservations companion's `listing`
+    # bookable type against `listings.bookables`, which 0.29.0 adds.
+    "stapel-listings>=0.29,<1.0",
     # A preset member since 0.1.6: listings' publish calls the
     # `categories.features` Function this module provides.
     "stapel-categories>=0.25,<1.0",

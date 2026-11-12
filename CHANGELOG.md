@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased]
+
+Patch. **The preset carries the reservations companion's `listing` bookable.**
+`SETTINGS_DEFAULTS["STAPEL_RESERVATIONS"]` registers `listing` against
+`listings.bookables`, so a project that installs stapel-reservations next
+to this composite books its resources with no glue, free (unpriced) listings
+included. The stapel-listings floor moves to 0.29 (the release that provides
+that Function).
+
 ## [0.1.7] - 2026-11-05
 
 Patch. **The composite declares the `listing` search source.**
